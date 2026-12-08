@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEED</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/coinbase.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .page-header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 32px; flex-wrap:wrap; gap:16px; }
+  .page-header h1 { font-size: 32px; font-weight: 400; letter-spacing: -1px; margin: 0; color: #0a0b0d; }
+  .upload-card { max-width: 600px; margin: 0 auto 40px; background:#fff; border:1px solid #dee1e6; border-radius:24px; padding:32px; box-shadow:0 4px 12px rgba(0,0,0,0.04); }
+  .upload-card h2 { font-size:24px; font-weight:400; letter-spacing:-0.5px; margin:0 0 20px; color:#0a0b0d; }
+  .drop-zone { border: 2px dashed #dee1e6; border-radius: 16px; padding: 40px 24px; text-align: center; margin-bottom: 24px; background: #f7f7f7; cursor: pointer; transition: all 0.2s; }
+  .drop-zone.dragover { border-color: #3182F6; background: #e8f3ff; }
+  .drop-zone b { color: #0a0b0d; display:block; margin-bottom: 8px; font-size: 17px; }
+  .drop-zone p { color: #7c828a; font-size: 13.5px; margin: 0; }
+  .file-input { display: none; }
+  .file-list { max-height: 400px; overflow-y: auto; border: 1px solid #e5e8eb; border-radius: 12px; background: #fafafc; }
+  .file-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #e5e8eb; font-size: 14px; }
+  .file-item:last-child { border-bottom: none; }
+  .file-info { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .file-name { color: #0a0b0d; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-size { color: #7c828a; font-size: 12px; }
+  .file-actions { display: flex; gap: 8px; }
+  .btn-download, .btn-delete { font-size: 12px; padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; }
+  .btn-download { background: #f2f4f6; color: #0a0b0d; }
+  .btn-download:hover { background: #e5e8eb; }
+  .btn-delete { background: #fff; color: #cf202f; border: 1px solid #f2f4f6; }
+  .btn-delete:hover { background: #fdecec; }
+  .empty-list { text-align: center; padding: 40px 20px; color: #7c828a; }
+  .empty-list b { display: block; margin-bottom: 8px; color: #0a0b0d; font-size: 16px; }
+  .supported-types { font-size: 11.5px; color: #a8acb3; margin-top: 12px; text-align: center; }
+  .progress-bar { width: 100%; height: 6px; background: #e5e8eb; border-radius: 3px; margin-top: 12px; display: none; }
+  .progress-fill { height: 100%; background: #3182F6; border-radius: 3px; width: 0%; transition: width 0.3s; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header site-header--solid" id="header">
+  <div class="site-header__inner">
+    <a class="logo" href="member.html" aria-label="SEED 홈">
+      <img class="logo__img" src="assets/logo.svg" alt="SEED" width="240" height="77">
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a class="nav__link" href="member.html">MEMBER</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--outline" href="member.html" style="margin-right:12px;">뒤로 가기</a>
+      <button class="btn btn--outline" onclick="logout()" style="margin-left:8px;">로그아웃</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">메뉴 열기</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" style="padding-top: 56px;">
+
+  <section class="section">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>세션 자료실</h1>
+          <p style="color:#5b616e; font-size:14px; margin:4px 0 0;">세미나 발표 자료와 참고 문서를 업로드/다운로드하세요.</p>
+        </div>
+        <a class="btn btn--outline" href="member.html" style="margin-left:auto;">← MEMBER 홈으로</a>
+      </div>
+
+      <div class="upload-card">
+        <h2>자료 업로드</h2>
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+          <b>파일을 업로드하세요</b>
+          <p>PDF, PPT, DOC, XLS, ZIP, 이미지 등 최대 50MB</p>
+          <input type="file" id="fileInput" class="file-input" multiple />
+        </div>
+        <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="supported-types">지원 형식: .pdf · .doc · .docx · .ppt · .pptx · .xls · .xlsx · .zip · .hwp · .jpg · .png</div>
+        
+        <form id="uploadForm" style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+          <input type="text" id="materialTitle" placeholder="자료 제목 (선택사항)" style="flex:1; min-height:48px; padding:0 16px; border:1px solid #e5e8eb; border-radius:12px; background:#f2f4f6; font-size:15px;" />
+          <input type="text" id="materialDesc" placeholder="설명 (선택사항)" style="flex:1; min-height:48px; padding:0 16px; border:1px solid #e5e8eb; border-radius:12px; background:#f2f4f6; font-size:15px;" />
+          <button type="submit" class="btn btn--primary">업로드</button>
+        </form>
+      </div>
+
+      <div style="max-width: 900px; margin: 0 auto;">
+        <h2 style="font-size:20px; font-weight:400; letter-spacing:-0.5px; margin-bottom:16px; color:#0a0b0d;">업로드된 자료</h2>
+        <div class="file-list" id="fileList">
+          <div class="empty-list">
+            <b>아직 자료가 없습니다.</b>
+            <p>첫 번째 자료를 업로드해 보세요.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <img src="assets/logo.svg" alt="SEED" width="210">
+        <p style="margin-top:18px; max-width:32ch;">Plant Today,<br>Grow Tomorrow</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h2 class="footer__heading">MENU</h2>
+          <ul class="footer__list">
+            <li><a href="member.html">MEMBER</a></li>
+            <li><a href="reports.html">RESEARCH</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="footer__disclaimer">
+      © <span id="year">2026</span> SEED 투자동아리 · 농협대학교
+    </p>
+  </div>
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://wcywwdselupkvkchsyba.supabaseClient.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TdRafkWRGS4EXrlemqOEpA_qa8313MO';
+const supabaseClient = supabaseClient.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let token = localStorage.getItem('seed_token');
+
+function checkAuth() {
+  if (!token) {
+    alert('로그인이 필요합니다.');
+    location.href = 'member.html';
+  }
+}
+
+async function logout() {
+  await supabaseClient.auth.signOut();
+  localStorage.removeItem('seed_token');
+  localStorage.removeItem('seed_user');
+  location.href = 'member.html';
+}
+
+async function loadFiles() {
+  const { data, error } = await supabase
+    .from('materials')
+    .select('*')
+    .order('uploaded_at', { ascending: false });
+  if (error) { console.error(error); return; }
+  renderFileList(data || []);
+}
+
+function renderFileList(materials) {
+  const list = document.getElementById('fileList');
+  const empty = list.querySelector('.empty-list');
+  if (empty) empty.remove();
+  
+  if (!materials || materials.length === 0) {
+    list.innerHTML = `<div class="empty-list"><b>아직 자료가 없습니다.</b><p>첫 번째 자료를 업로드해 보세요.</p></div>`;
+    return;
+  }
+  
+  materials.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    const sizeKB = (m.file_size / 1024).toFixed(1);
+    item.innerHTML = `
+      <div class="file-info">
+        <span>📄</span>
+        <div>
+          <div class="file-name" title="${m.file_name}">${m.file_name}</div>
+          <div class="file-size">${sizeKB} KB · ${m.title || '제목 없음'}</div>
+        </div>
+      </div>
+      <div class="file-actions">
+        <button class="btn-download" onclick="downloadFile('${m.file_path}')">다운로드</button>
+        <button class="btn-delete" onclick="deleteFile('${m.id}')">삭제</button>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('dropZone').addEventListener('dragover', (e) => {
+  e.preventDefault();
+  e.currentTarget.classList.add('dragover');
+});
+document.getElementById('dropZone').addEventListener('dragleave', (e) => {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+});
+document.getElementById('dropZone').addEventListener('drop', (e) => {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+  const files = e.dataTransfer.files;
+  if (files.length) handleFiles(files);
+});
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  if (e.target.files.length) handleFiles(e.target.files);
+});
+
+async function handleFiles(files) {
+  const progressBar = document.getElementById('progressBar');
+  const progressFill = document.getElementById('progressFill');
+  progressBar.style.display = 'block';
+  progressFill.style.width = '0%';
+  
+  try {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) throw new Error('로그인이 필요합니다.');
+    
+    for (let file of files) {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
+      const filePath = `${user.id}/${fileName}`;
+      
+      const { error: uploadError } = await supabaseClient.storage
+        .from('materials')
+        .upload(filePath, file, { cacheControl: '3600' });
+      
+      if (uploadError) throw uploadError;
+      
+      await supabaseClient.from('materials').insert({
+        title: document.getElementById('materialTitle').value || file.name,
+        description: document.getElementById('materialDesc').value || '',
+        file_name: file.name,
+        file_path: filePath,
+        file_size: file.size,
+        mime_type: file.type,
+        uploaded_by: user.id
+      });
+    }
+    
+    progressBar.style.display = 'none';
+    document.getElementById('uploadForm').reset();
+    document.getElementById('fileInput').value = '';
+    document.getElementById('fileList').innerHTML = '';
+    loadFiles();
+  } catch (err) {
+    progressBar.style.display = 'none';
+    alert(err.message);
+  }
+}
+
+async function downloadFile(filePath) {
+  const { data, error } = await supabaseClient.storage
+    .from('materials')
+    .download(filePath);
+  if (error) { alert(error.message); return; }
+  const url = URL.createObjectURL(data);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filePath.split('/').pop();
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function deleteFile(id) {
+  if (!confirm('정말 삭제하시겠습니까?')) return;
+  try {
+    const { data: file } = await supabaseClient.from('materials').select('file_path').eq('id', id).single();
+    if (file) {
+      await supabaseClient.storage.from('materials').remove([file.file_path]);
+    }
+    await supabaseClient.from('materials').delete().eq('id', id);
+    document.getElementById('fileList').innerHTML = '';
+    loadFiles();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+checkAuth();
+loadFiles();
+
+</script>
+
+</body>
+</html>

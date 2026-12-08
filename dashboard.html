@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEED</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/coinbase.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<style>
+  .page-header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 32px; flex-wrap:wrap; gap:16px; }
+  .page-header h1 { font-size: 32px; font-weight: 400; letter-spacing: -1px; margin: 0; color: #0a0b0d; }
+  .page-header .btn { margin: 0; }
+  .back-link { display:inline-flex; align-items:center; gap:8px; color:#3182F6; font-size:14px; font-weight:600; text-decoration:underline; margin-bottom:24px; cursor:pointer; }
+  
+  /* KPI Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+  .kpi-card { background: #fff; border: 1px solid #dee1e6; border-radius: 24px; padding: 32px 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+  .kpi-card .kpi-label { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #7c828a; margin-bottom: 12px; display:block; }
+  .kpi-card .kpi-value { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: #0a0b0d; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+  .kpi-card .kpi-change { font-size: 14px; font-weight: 600; }
+  .kpi-change.up { color: #05b169; }
+  .kpi-change.down { color: #cf202f; }
+  .kpi-change.neutral { color: #7c828a; }
+
+  /* Section */
+  .table-section { margin-bottom: 40px; background:#fff; border:1px solid #dee1e6; border-radius:24px; padding:32px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.04); }
+  .table-section h2 { font-size: 24px; font-weight: 400; letter-spacing: -0.5px; margin: 0 0 20px; color: #0a0b0d; }
+  
+  /* Benchmark table */
+  .bench-table { width: 100%; border-collapse: collapse; }
+  .bench-table th, .bench-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid #eef0f3; font-size: 15px; }
+  .bench-table th { font-weight: 600; color: #7c828a; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; background: #f7f7f7; }
+  .bench-table tr:last-child td { border-bottom: none; }
+  .bench-table tr:hover { background: #fafafc; }
+
+  /* Holdings table */
+  .holdings-table { width: 100%; border-collapse: collapse; }
+  .holdings-table th, .holdings-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid #eef0f3; font-size: 15px; }
+  .holdings-table th { font-weight: 600; color: #7c828a; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; background: #f7f7f7; }
+  .holdings-table tr:last-child td { border-bottom: none; }
+  .holdings-table tr:hover { background: #fafafc; }
+  .ticker { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: #0a0b0d; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+  .badge-buy { background: #e8f3ff; color: #3182F6; }
+
+  /* Charts */
+  .chart-container { position: relative; height: 300px; width: 100%; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  @media (max-width: 768px) { .chart-row { grid-template-columns: 1fr; } }
+
+  .auth-required { text-align:center; padding: 80px 20px; color: #7c828a; }
+  .auth-required b { display:block; margin-bottom:16px; font-size:20px; color:#0a0b0d; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header site-header--solid" id="header">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html" aria-label="SEED 홈">
+      <img class="logo__img" src="assets/logo.svg" alt="SEED" width="240" height="77">
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a class="nav__link" href="index.html">HOME</a>
+      <a class="nav__link" href="reports.html">RESEARCH</a>
+      <a class="nav__link" href="member.html">MEMBER</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="btn btn--outline" onclick="logout()" style="margin-right:12px;">로그아웃</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">메뉴 열기</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" style="padding-top: 56px;">
+
+  <section class="section">
+    <div class="container">
+      <div id="authRequired" class="auth-required" style="display:none;">
+        <b>로그인이 필요합니다.</b>
+        <p>펀드 대시보드는 로그인 후 이용할 수 있습니다.</p>
+        <button class="btn btn--primary btn--hero" onclick="location.href='member.html'">로그인하러 가기</button>
+      </div>
+
+      <div id="dashboardContent" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>펀드 운용 대시보드</h1>
+            <p style="color:#5b616e; font-size:14px; margin:4px 0 0;">SEED 펀드의 실시간 운용 현황을 확인하세요.</p>
+          </div>
+          <a class="back-link" href="index.html">← 메인 페이지로</a>
+        </div>
+
+        <!-- KPI 카드 -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">총 운용 자산</span>
+            <p class="kpi-value" id="totalAsset">₩125,400,000</p>
+            <span class="kpi-change up" id="totalChange">+12.4% (YTD)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">펀드 누적 수익률</span>
+            <p class="kpi-value" id="fundCumReturn">+12.40%</p>
+            <span class="kpi-change up" id="fundCumLabel">기준일 대비</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">KOSPI 벤치마크 수익률</span>
+            <p class="kpi-value" id="kospiReturn">+8.20%</p>
+            <span class="kpi-change neutral">동일 기간</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">KOSPI 대비 초과수익 (α)</span>
+            <p class="kpi-value" id="alpha">+4.20%p</p>
+            <span class="kpi-change up">벤치마크 상회</span>
+          </div>
+        </div>
+
+        <!-- 벤치마크 비교 테이블 -->
+        <div class="table-section">
+          <h2>펀드 운용 성과 (KOSPI 벤치마크 대비)</h2>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>펀드</th>
+                <th>KOSPI 벤치마크</th>
+                <th>초과수익 (α)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>누적 수익률</strong></td>
+                <td class="ticker" id="tblFundReturn">+12.40%</td>
+                <td class="ticker" id="tblKospiReturn">+8.20%</td>
+                <td class="ticker" id="tblAlpha">+4.20%p</td>
+              </tr>
+              <tr>
+                <td><strong>기준일</strong></td>
+                <td colspan="3" id="tblBaseDate">2026년 12월 8일</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 차트 행 -->
+        <div class="chart-row">
+          <div class="chart-container">
+            <canvas id="perfChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <canvas id="allocationChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 수익률 추이 설명 -->
+        <div class="table-section">
+          <h2>수익률 추이 (펀드 vs KOSPI vs KOSDAQ)</h2>
+          <p style="color:#5b616e; font-size:14px; margin-bottom:16px;">
+            기준일부터 현재까지의 누적 수익률 추이를 비교합니다. 펀드 수익률이 벤치마크 지수들을 지속적으로 상회하고 있습니다.
+          </p>
+        </div>
+
+        <!-- 보유 종목 비중 현황 -->
+        <div class="table-section">
+          <h2>보유 종목 비중 현황</h2>
+          <table class="holdings-table">
+            <thead>
+              <tr>
+                <th>종목명</th>
+                <th>티커</th>
+                <th>비중</th>
+                <th>현재가</th>
+              </tr>
+            </thead>
+            <tbody id="holdingsBody">
+              <!-- JavaScript로 동적 생성 -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <img src="assets/logo.svg" alt="SEED" width="210">
+        <p style="margin-top:18px; max-width:32ch;">Plant Today,<br>Grow Tomorrow</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h2 class="footer__heading">MENU</h2>
+          <ul class="footer__list">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="reports.html">RESEARCH</a></li>
+            <li><a href="member.html">MEMBER</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="footer__disclaimer">
+      © <span id="year">2026</span> SEED 투자동아리 · 농협대학교
+    </p>
+  </div>
+</footer>
+
+<script>
+const API_BASE = 'http://localhost:3001';
+let token = localStorage.getItem('seed_token');
+
+let perfChartInstance = null;
+let allocationChartInstance = null;
+
+function checkAuth() {
+  const authRequired = document.getElementById('authRequired');
+  const dashboardContent = document.getElementById('dashboardContent');
+  
+  if (!token) {
+    authRequired.style.display = 'block';
+    dashboardContent.style.display = 'none';
+    return;
+  }
+  
+  authRequired.style.display = 'none';
+  dashboardContent.style.display = 'block';
+  loadDashboard();
+}
+
+function logout() {
+  localStorage.removeItem('seed_token');
+  localStorage.removeItem('seed_user');
+  location.href = 'member.html';
+}
+
+async function loadDashboard() {
+  // 샘플 데이터 (백엔드 연동 시 교체)
+  const fundCumReturn = 12.40;
+  const kospiReturn = 8.20;
+  const alpha = fundCumReturn - kospiReturn;
+
+  // KPI 업데이트
+  document.getElementById('totalAsset').textContent = '₩125,400,000';
+  document.getElementById('totalChange').textContent = '+12.4% (YTD)';
+  document.getElementById('fundCumReturn').textContent = `+${fundCumReturn.toFixed(2)}%`;
+  document.getElementById('kospiReturn').textContent = `+${kospiReturn.toFixed(2)}%`;
+  document.getElementById('alpha').textContent = `+${alpha.toFixed(2)}%p`;
+  document.getElementById('fundCumLabel').textContent = '기준일 대비';
+  
+  // 테이블 업데이트
+  document.getElementById('tblFundReturn').textContent = `+${fundCumReturn.toFixed(2)}%`;
+  document.getElementById('tblKospiReturn').textContent = `+${kospiReturn.toFixed(2)}%`;
+  document.getElementById('tblAlpha').textContent = `+${alpha.toFixed(2)}%p`;
+  document.getElementById('tblBaseDate').textContent = '2026년 12월 8일 (기준일)';
+
+  // 차트 데이터
+  const labels = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+  const fundData = [1.2, 2.8, 4.5, 5.1, 6.3, 7.2, 8.1, 9.4, 10.2, 11.0, 11.8, 12.4];
+  const kospiData = [0.5, 1.2, 2.1, 3.0, 3.8, 4.5, 5.2, 6.0, 6.8, 7.2, 7.8, 8.2];
+  const kosdaqData = [0.8, 1.5, 2.4, 3.2, 4.0, 4.8, 5.5, 6.2, 7.0, 7.4, 7.9, 8.5];
+
+  renderPerfChart(labels, fundData, kospiData, kosdaqData);
+  renderAllocationChart();
+  renderHoldings();
+}
+
+function renderPerfChart(labels, fund, kospi, kosdaq) {
+  const ctx = document.getElementById('perfChart').getContext('2d');
+  if (perfChartInstance) perfChartInstance.destroy();
+  
+  perfChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'SEED 펀드',
+          data: fund,
+          borderColor: '#3182F6',
+          backgroundColor: 'rgba(49, 130, 246, 0.1)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3
+        },
+        {
+          label: 'KOSPI',
+          data: kospi,
+          borderColor: '#0a0b0d',
+          backgroundColor: 'rgba(10, 11, 13, 0.05)',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.3,
+          pointRadius: 3
+        },
+        {
+          label: 'KOSDAQ',
+          data: kosdaq,
+          borderColor: '#7c828a',
+          backgroundColor: 'rgba(124, 130, 138, 0.05)',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.3,
+          pointRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { family: 'Pretendard', size: 12 } } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        y: { 
+          beginAtZero: true,
+          ticks: { callback: v => v + '%', font: { family: 'Pretendard', size: 11 } },
+          grid: { color: '#f2f4f6' }
+        },
+        x: { 
+          ticks: { font: { family: 'Pretendard', size: 11 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function renderAllocationChart() {
+  const ctx = document.getElementById('allocationChart').getContext('2d');
+  if (allocationChartInstance) allocationChartInstance.destroy();
+  
+  allocationChartInstance = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['삼성전자', 'SK하이닉스', 'LG에너지솔루션', '현대차', 'NAVER', '카카오', '기타'],
+      datasets: [{
+        data: [28, 22, 15, 12, 10, 8, 5],
+        backgroundColor: [
+          '#3182F6', '#0a0b0d', '#7c828a', '#dee1e6', '#e8f3ff', '#f2f4f6', '#f7f7f7'
+        ],
+        borderWidth: 0,
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '70%',
+      plugins: {
+        legend: { 
+          position: 'bottom', 
+          labels: { font: { family: 'Pretendard', size: 11 } }
+        },
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed}%` } }
+      }
+    }
+  });
+}
+
+function renderHoldings() {
+  const holdings = [
+    { name: '삼성전자', ticker: '005930', weight: 28, price: 98300 },
+    { name: 'SK하이닉스', ticker: '000660', weight: 22, price: 198500 },
+    { name: 'LG에너지솔루션', ticker: '373220', weight: 15, price: 455000 },
+    { name: '현대차', ticker: '005380', weight: 12, price: 205000 },
+    { name: 'NAVER', ticker: '035420', weight: 10, price: 195000 },
+    { name: '카카오', ticker: '035720', weight: 8, price: 48500 },
+    { name: 'POSCO홀딩스', ticker: '005490', weight: 5, price: 380000 },
+  ];
+  
+  const body = document.getElementById('holdingsBody');
+  body.innerHTML = '';
+  
+  holdings.forEach(h => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${h.name}</td>
+      <td class="ticker">${h.ticker}</td>
+      <td>${h.weight}%</td>
+      <td>₩${h.price.toLocaleString()}</td>
+    `;
+    body.appendChild(row);
+  });
+}
+
+// 초기화
+checkAuth();
+
+</script>
+
+</body>
+</html>

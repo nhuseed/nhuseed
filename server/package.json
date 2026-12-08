@@ -1,0 +1,19 @@
+{
+  "name": "seed-backend",
+  "version": "1.0.0",
+  "description": "SEED 투자동아리 백엔드 - 인증, 캘린더, 자료 업로드",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "multer": "*",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  }
+}

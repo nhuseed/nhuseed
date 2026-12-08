@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEED</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/coinbase.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin: 0;
+    color: #0a0b0d;
+  }
+  .page-header .desc {
+    color: #5b616e;
+    font-size: 14px;
+    margin: 4px 0 0;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #3182F6;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+  .calendar-card {
+    background: #fff;
+    border: 1px solid #dee1e6;
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    min-height: 600px;
+  }
+  .calendar-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .btn-add {
+    background: #3182F6;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-add:hover { background: #003ecc; }
+  #calendar { max-width: 100%; }
+  
+  /* 이벤트 추가 모달 */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,11,13,0.4);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    width: 420px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+  }
+  .modal h2 {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin: 0 0 20px;
+    color: #0a0b0d;
+  }
+  .modal .form-group { margin-bottom: 16px; }
+  .modal label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7c828a;
+    margin-bottom: 6px;
+  }
+  .modal input, .modal textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid #e5e8eb;
+    border-radius: 12px;
+    background: #f2f4f6;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .modal textarea { min-height: 100px; resize: vertical; padding: 12px 16px; }
+  .modal input:focus, .modal textarea:focus {
+    outline: 0;
+    border-color: #3182F6;
+    box-shadow: 0 0 0 1.5px #3182F6;
+    background: #fff;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid #dee1e6;
+    color: #5b616e;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-cancel:hover { background: #f7f7f7; }
+  .btn-save {
+    background: #3182F6;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-save:hover { background: #003ecc; }
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7c828a;
+  }
+  .empty-state b { font-size: 20px; color: #0a0b0d; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header site-header--solid" id="header">
+  <div class="site-header__inner">
+    <a class="logo" href="member.html" aria-label="SEED 홈">
+      <img class="logo__img" src="assets/logo.svg" alt="SEED" width="240" height="77">
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a class="nav__link" href="member.html">MEMBER</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn-cancel" href="member.html" style="margin-right:12px;">뒤로 가기</a>
+      <button class="btn-save" onclick="openModal()">+ 일정 추가</button>
+      <button class="btn-cancel" onclick="logout()">로그아웃</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">메뉴 열기</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" style="padding-top: 56px;">
+
+  <section class="section">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>일정 캘린더</h1>
+          <p class="desc">SEED 동아리 일정과 세미나 일정을 확인하세요.</p>
+        </div>
+        <a class="back-link" href="member.html">← MEMBER 홈으로</a>
+      </div>
+
+      <div class="calendar-card">
+        <div class="calendar-toolbar">
+          <button class="btn-add" onclick="openModal()">+ 새 일정 추가</button>
+        </div>
+        <div id="calendar"></div>
+      </div>
+
+      <!-- 이벤트 추가 모달 -->
+      <div class="modal-overlay" id="modalOverlay" onclick="closeModalIfOutside(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+          <h2>새 일정 추가</h2>
+          <form id="eventForm">
+            <div class="form-group">
+              <label>제목</label>
+              <input type="text" id="eventTitle" placeholder="예: 정기 세미나" required />
+            </div>
+            <div class="form-group">
+              <label>설명</label>
+              <textarea id="eventDesc" placeholder="일정 내용을 입력하세요."></textarea>
+            </div>
+            <div class="form-group">
+              <label>시작일</label>
+              <input type="date" id="eventStart" required />
+            </div>
+            <div class="form-group">
+              <label>종료일</label>
+              <input type="date" id="eventEnd" required />
+            </div>
+            <div class="form-group">
+              <label>장소</label>
+              <input type="text" id="eventLocation" placeholder="예: 경영관 301호" />
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" id="eventAllDay" />
+              <label for="eventAllDay" style="margin-bottom:0; font-size:14px; color:#5b616e;">종일 일정</label>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-cancel" onclick="closeModal()">취소</button>
+              <button type="submit" class="btn-save">일정 추가</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <img src="assets/logo.svg" alt="SEED" width="210">
+        <p style="margin-top:18px; max-width:32ch;">Plant Today,<br>Grow Tomorrow</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h2 class="footer__heading">MENU</h2>
+          <ul class="footer__list">
+            <li><a href="member.html">MEMBER</a></li>
+            <li><a href="reports.html">RESEARCH</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="footer__disclaimer">
+      © <span id="year">2026</span> SEED 투자동아리 · 농협대학교
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://wcywwdselupkvkchsyba.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TdRafkWRGS4EXrlemqOEpA_qa8313MO';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let token = localStorage.getItem('seed_token');
+let calendar = null;
+
+function checkAuth() {
+  if (!token) {
+    alert('로그인이 필요합니다.');
+    location.href = 'member.html';
+  }
+}
+
+async function logout() {
+  await supabaseClient.auth.signOut();
+  localStorage.removeItem('seed_token');
+  localStorage.removeItem('seed_user');
+  location.href = 'member.html';
+}
+
+function openModal() {
+  checkAuth();
+  document.getElementById('modalOverlay').style.display = 'flex';
+  document.getElementById('eventForm').reset();
+  document.getElementById('eventForm').removeAttribute('data-id');
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('eventStart').value = today;
+  document.getElementById('eventEnd').value = today;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').style.display = 'none';
+}
+
+function closeModalIfOutside(e) {
+  if (e.target.id === 'modalOverlay') closeModal();
+}
+
+async function loadEvents() {
+  const { data, error } = await supabaseClient
+    .from('events')
+    .select('*')
+    .order('start_date', { ascending: true });
+  if (error) { console.error(error); return; }
+  renderCalendar(data || []);
+}
+
+function renderCalendar(events) {
+  const calendarEl = document.getElementById('calendar');
+  calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    locale: 'ko',
+    headerToolbar: {
+      left: 'prev,next today',
+      center: 'title',
+      right: 'dayGridMonth,timeGridWeek,listWeek'
+    },
+    events: events.map(e => ({
+      id: e.id,
+      title: e.title,
+      start: e.start_date,
+      end: e.end_date ? new Date(e.end_date).toISOString().split('T')[0] : e.start_date,
+      allDay: e.all_day,
+      extendedProps: { location: e.location, description: e.description }
+    })),
+    eventClick: (info) => {
+      const e = info.event;
+      alert(`${e.title}\n날짜: ${e.startStr}\n장소: ${e.extendedProps.location || '-'}\n${e.extendedProps.description || ''}`);
+    },
+    height: 'auto'
+  });
+  calendar.render();
+}
+
+document.getElementById('eventForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = e.target.getAttribute('data-id');
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  const payload = {
+    title: document.getElementById('eventTitle').value,
+    description: document.getElementById('eventDesc').value,
+    start_date: document.getElementById('eventStart').value,
+    end_date: document.getElementById('eventEnd').value,
+    all_day: document.getElementById('eventAllDay').checked ? 1 : 0,
+    location: document.getElementById('eventLocation').value,
+    created_by: user.id
+  };
+  const { error } = id
+    ? await supabaseClient.from('events').update(payload).eq('id', id)
+    : await supabaseClient.from('events').insert(payload);
+  if (error) { alert(error.message); return; }
+  closeModal();
+  loadEvents();
+});
+
+checkAuth();
+loadEvents();
+
+</script>
+
+</body>
+</html>
