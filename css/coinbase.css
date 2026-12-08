@@ -570,6 +570,17 @@ button {
   .hero__controls { bottom: 28px; }
 }
 
+/* 밝은 영상 슬라이드 (MEMBER 등) — 오버레이 강화 및 텍스트 다크 처리 */
+.hero__slide--bright .hero__bg--fallback {
+  background: linear-gradient(140deg, rgba(10,11,13,0.92) 0%, rgba(22,24,28,0.88) 42%, rgba(10,11,13,0.92) 100%);
+}
+.hero__slide--bright .hero__eyebrow { color: var(--toss-blue-600); }
+.hero__slide--bright .hero__eyebrow::before { background: var(--toss-blue-600); }
+.hero__slide--bright .hero__title { color: var(--toss-grey-900); }
+.hero__slide--bright .hero__title em { color: var(--toss-blue-600); }
+.hero__slide--bright .hero__desc { color: rgba(10,11,13,0.75); }
+.hero__slide--bright .hero__counter b { color: var(--toss-grey-900); }
+
 /* ==================== Figure note (ABOUT 내 수치) ==================== */
 .figure-note {
   display: flex; align-items: center; gap: 20px;
