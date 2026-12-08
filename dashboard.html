@@ -43,6 +43,9 @@
   .stat-value { font-size: 28px; font-weight: 700; color: var(--seed-text); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
   .stat-change { font-size: 13px; font-weight: 600; }
 
+  .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
   .card { background: var(--seed-card); border: 1px solid var(--seed-border); border-radius: 16px; padding: 0; box-shadow: 0 2px 12px rgba(0,0,0,0.04); overflow: hidden; }
   .card-header { padding: 16px 20px; border-bottom: 1px solid var(--seed-border); display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
   .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--seed-muted); }
@@ -70,6 +73,8 @@
 
   .auth-blocked { text-align:center; padding: 80px 20px; color: var(--seed-muted); }
   .auth-blocked b { display:block; margin-bottom:16px; font-size:20px; color: var(--seed-text); }
+  .price-badge { font-size: 12px; font-weight: 600; color: #7c828a; margin-left: 8px; }
+  .alert-bar { margin-top: 12px; padding: 10px 14px; background: #fff3cd; border: 1px solid #ffe0b8; border-radius: 8px; font-size: 12px; color: #856404; }
 </style>
 </head>
 <body>
@@ -109,7 +114,7 @@
       <div class="page-header">
         <div>
           <h1 style="font-size:24px; font-weight:400; letter-spacing:-0.5px; margin:0; color:var(--seed-text);">포트폴리오</h1>
-          <p class="desc" style="color:var(--seed-muted); font-size:13px;">SEED 펀드 운용 현황</p>
+          <p class="desc" style="color:var(--seed-muted); font-size:13px;">실시간 시장 데이터 기반 운용 현황</p>
         </div>
         <a class="back-link" href="member.html" style="color:var(--seed-blue); font-size:13px; font-weight:600;">← 홈으로</a>
       </div>
@@ -147,7 +152,7 @@
         <!-- Allocation -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">포트폴리오</h2>
+            <div class="card-title">자산 비중</h2>
             <div style="font-size:11px; color:var(--seed-muted);">보유 종목 비중 분포</div>
           </div>
           <div class="card-body" style="padding:0;">
@@ -156,23 +161,24 @@
         </div>
       </div>
 
-      <!-- Portfolio Table -->
+      <!-- Order Book Style Table -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">보유 종목</h2>
+          <div class="card-title">보유 포트폴리오</h2>
           <button class="btn btn--primary" onclick="addTrade()" style="font-size:12px; padding:6px 16px;">+ 거래 기록 추가</button>
         </div>
         <div class="card-body" style="padding:0;">
           <table class="tbl">
             <thead>
               <tr>
-                <th style="width:20%;">종목명</th>
+                <th style="width:22%;">종목</th>
                 <th style="width:14%;">티커</th>
                 <th style="width:12%;">매수일</th>
                 <th style="width:13%;">매수가</th>
                 <th style="width:13%;">현재가</th>
                 <th style="width:10%;">수량</th>
-                <th style="width:15%;">수익률</th>
+                <th style="width:14%;">평가금액</th>
+                <th style="width:12%;">수익률</th>
                 <th style="width:10%;">작업</th>
               </tr>
             </thead>
@@ -219,7 +225,7 @@
           </div>
           <div style="display:flex; gap:10px; margin-top:8px;">
             <button class="btn btn--primary" onclick="addTrade()">주문 실행</button>
-            <button class="btn btn--outline" onclick="location.reload()">새로고침</button>
+            <button class="btn btn--outline" onclick="refreshPrices()">현재가 새로고침</button>
           </div>
           <p style="font-size:11px; color:var(--seed-muted); margin-top:8px;">현재가는 입력한 매수가 기준으로 계산됩니다.</p>
         </div>
@@ -258,6 +264,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let token = localStorage.getItem('seed_token');
 let trades = [];
+let currentPrices = {};
 let perfChart = null;
 let allocChart = null;
 
@@ -328,6 +335,43 @@ function deleteTrade(index) {
   saveData();
 }
 
+/* ---------- 현재가 (야후 파이낸스) ---------- */
+async function refreshPrices() {
+  const tickers = [...new Set(trades.map(t => t.ticker))];
+  if (tickers.length === 0) return;
+
+  for (const ticker of tickers) {
+    try {
+      const price = await fetchYahooPrice(ticker);
+      if (price) currentPrices[ticker] = price;
+    } catch (e) {
+      console.warn(ticker, '가격 불러오기 실패', e);
+    }
+  }
+  window.__seedPrices = currentPrices;
+  saveData();
+}
+
+async function fetchYahooPrice(ticker) {
+  const symbol = ticker.includes('.') ? ticker : ticker + '.KS';
+  const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbol}`;
+
+  try {
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const result = json.quoteResponse.result?.[0];
+    if (!result) throw new Error('결과 없음');
+    return result.regularMarketPrice || result.postMarketPrice || result.preMarketPrice;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getPrice(ticker) {
+  return currentPrices[ticker] || null;
+}
+
 /* ---------- 렌더링 ---------- */
 function render() {
   const body = document.getElementById('portfolioBody');
@@ -338,10 +382,10 @@ function render() {
 
   trades.forEach((t) => {
     const buyTotal = t.price * t.qty;
-    const price = t.price; // 매수가 기준
+    const price = currentPrices[t.ticker] || t.price;
     const currentTotal = price * t.qty;
-    const pct = 0; // 매수가 기준이므로 항상 0%
-    const isUp = true;
+    const pct = ((price - t.price) / t.price * 100).toFixed(2);
+    const isUp = pct >= 0;
 
     totalInvested += buyTotal;
     totalCurrent += currentTotal;
@@ -356,7 +400,7 @@ function render() {
       <td>${t.qty.toLocaleString()}</td>
       <td>₩${Math.round(currentTotal).toLocaleString()}</td>
       <td style="width:14%;">${(((currentTotal / totalCurrent) * 100) || 0).toFixed(1)}%</td>
-      <td><span class="badge price-up">0.00%</span></td>
+      <td><span class="badge ${isUp ? 'price-up' : 'price-down'}">${isUp ? '+' : ''}${pct}%</span></td>
       <td><button class="btn btn--outline btn-sm" onclick="deleteTrade(${i})">삭제</button></td>
     `;
     body.appendChild(row);
@@ -433,7 +477,7 @@ function renderCharts() {
   const labels2 = [];
   const values2 = [];
   trades.forEach((t) => {
-    const price = t.price;
+    const price = currentPrices[t.ticker] || t.price;
     const currentTotal = price * t.qty;
     if (currentTotal > 0) {
       labels2.push(t.ticker + ' (' + t.name + ')');
@@ -488,6 +532,7 @@ async function initData() {
 
 async function initDashboard() {
   initData();
+  await refreshPrices();
   render();
 }
 
