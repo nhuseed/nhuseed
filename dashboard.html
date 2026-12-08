@@ -73,6 +73,8 @@
 
   .auth-blocked { text-align:center; padding: 100px 20px; color: var(--seed-muted); }
   .auth-blocked b { display:block; margin-bottom:16px; font-size:20px; color: var(--seed-text); }
+  .price-badge { font-size: 12px; font-weight: 600; color: #7c828a; margin-left: 8px; }
+  .alert-bar { margin-top: 12px; padding: 10px 14px; background: #fff3cd; border: 1px solid #ffe0b8; border-radius: 8px; font-size: 12px; color: #856404; }
 </style>
 </head>
 <body>
@@ -230,7 +232,7 @@
             <button class="btn btn--primary" onclick="addTrade()">주문 실행</button>
             <button class="btn btn--outline" onclick="refreshPrices()">현재가 새로고침</button>
           </div>
-          <p style="font-size:11px; color:var(--seed-muted); margin-top:8px;">현재가는 야후 파이낸스 API에서 실시간(장 종료 기준) 가져옵니다.</p>
+          <p style="font-size:11px; color:var(--seed-muted); margin-top:8px;">현재가는 PyKrX 백엔드 API에서 한국 장 마감 기준 가져옵니다.</p>
         </div>
       </div>
     </div>
@@ -264,6 +266,9 @@
 const SUPABASE_URL = 'https://wcywwdselupkvkchsyba.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_TdRafkWRGS4EXrlemqOEpA_qa8313MO';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* PyKrX 백엔드 API 주소 (백엔드 배포 시 변경) */
+const STOCK_API_BASE = '';  // 예: 'https://seed-price-api.onrender.com'
 
 let token = localStorage.getItem('seed_token');
 let trades = [];
@@ -338,34 +343,37 @@ function deleteTrade(index) {
   saveData();
 }
 
-/* ---------- 현재가 (야후 파이낸스) ---------- */
+/* ---------- 현재가 (PyKrX 백엔드) ---------- */
 async function refreshPrices() {
   const tickers = [...new Set(trades.map(t => t.ticker))];
   if (tickers.length === 0) return;
 
+  let failed = [];
   for (const ticker of tickers) {
     try {
-      const price = await fetchYahooPrice(ticker);
-      if (price) currentPrices[ticker] = price;
+      const price = await fetchPyKrxPrice(ticker);
+      if (price !== null) currentPrices[ticker] = price;
+      else failed.push(ticker);
     } catch (e) {
-      console.warn(ticker, '가격 불러오기 실패', e);
+      failed.push(ticker);
     }
   }
   window.__seedPrices = currentPrices;
   saveData();
+
+  if (failed.length > 0) {
+    alert('다음 종목의 현재가를 가져오지 못했습니다. 매수가로 표시됩니다.\n' + failed.join(', '));
+  }
 }
 
-async function fetchYahooPrice(ticker) {
-  const symbol = ticker.includes('.') ? ticker : ticker + '.KS';
-  const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbol}`;
-
+async function fetchPyKrxPrice(ticker) {
   try {
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    const url = `${STOCK_API_BASE}/api/price?ticker=${encodeURIComponent(ticker)}`;
+    const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
-    const result = json.quoteResponse.result?.[0];
-    if (!result) throw new Error('결과 없음');
-    return result.regularMarketPrice || result.postMarketPrice || result.preMarketPrice;
+    if (json.price) return json.price;
+    return null;
   } catch (e) {
     return null;
   }
