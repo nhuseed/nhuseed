@@ -14,7 +14,7 @@
 :root {
   /* ---------- Brand ---------- */
   --toss-blue-50: oklch(0.992 0.005 250);   /* #FAFAFB brand-weak 배경 (밝게) */
-  --toss-blue-500: oklch(0.680 0.180 258); /* #0052ff 원래 참조 파란색, fill 버튼 기본 */
+  --toss-blue-500: oklch(0.620 0.191 258); /* #3182F6 카노니컬 Toss Blue, fill 버튼 기본 */
   --toss-blue-600: oklch(0.520 0.160 257); /* pressed-blue 단계 */
   --toss-blue-700: oklch(0.470 0.150 259); /* pressed gradient stop */
 
