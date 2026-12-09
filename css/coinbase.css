@@ -965,8 +965,15 @@ button {
 }
 
 /* ==================== Reveal (JS 없을 때 대비) ==================== */
-.reveal { opacity: 0; }
-.no-js .reveal, .reveal.is-in { opacity: 1; }
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.no-js .reveal, .reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ==================== 접근성: 모션 축소 ==================== */
 @media (prefers-reduced-motion: reduce) {

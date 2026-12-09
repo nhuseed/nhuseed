@@ -62,8 +62,8 @@
       io.unobserve(el);
       if (reduced || !hasGSAP) { el.classList.add('is-in'); return; }
       gsap.fromTo(el,
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out',
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
           onStart: () => el.classList.add('is-in') });
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }) : null;
