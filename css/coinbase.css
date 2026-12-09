@@ -699,8 +699,11 @@ button {
   background: var(--color-bg-primary);      /* blue-500 */
   color: var(--toss-white);
   padding: var(--space-8);
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: center;
   overflow: hidden;
+}
+.report-card__cover > div {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .report-card__pick {
   font-size: 16px;
@@ -722,12 +725,12 @@ button {
 }
 .report-card__opinion {
   position: relative; z-index: 1;
-  align-self: flex-start;
+  align-self: center;
   display: inline-flex; align-items: center;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
   font-size: 24px; font-weight: 800; letter-spacing: 0.04em;
-  padding: 6px 18px 6px 0;
+  padding: 6px 18px;
   margin: 8px 0 0 0;
   color: var(--toss-white);
 }
