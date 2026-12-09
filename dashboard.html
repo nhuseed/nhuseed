@@ -36,6 +36,12 @@
   .footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid var(--color-border); color: var(--color-fg-hint); font-size: 13px; text-align: center; }
   .auth-blocked { text-align: center; padding: 80px 20px; color: var(--color-fg-secondary); }
   .auth-blocked b { display: block; font-size: 20px; color: var(--color-fg); margin-bottom: 16px; }
+
+  .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 0; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--color-fg-hint); margin-bottom: 6px; }
+  .form-group input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-bg-secondary); color: var(--color-fg); font-size: 14px; font-family: inherit; box-sizing: border-box; }
+  .form-group input:focus { outline: 0; border-color: var(--color-border-primary); box-shadow: 0 0 0 1.5px var(--color-border-primary); background: var(--color-surface); }
 </style>
 </head>
 <body>
@@ -95,6 +101,37 @@
           <tbody id="portfolioBody">
           </tbody>
         </table>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <h2 style="font-size:17px; font-weight:700; margin:0 0 16px; color:var(--color-fg);">종목 추가</h2>
+        <div class="input-grid">
+          <div class="form-group">
+            <label>종목명</label>
+            <input type="text" id="formName" placeholder="예: 삼성전자" />
+          </div>
+          <div class="form-group">
+            <label>티커</label>
+            <input type="text" id="formTicker" placeholder="예: 005930" />
+          </div>
+          <div class="form-group">
+            <label>수량</label>
+            <input type="number" id="formQty" placeholder="0" min="1" />
+          </div>
+          <div class="form-group">
+            <label>체결가</label>
+            <input type="number" id="formPrice" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>매수일자</label>
+            <input type="date" id="formDate" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn--outline" onclick="addTrade()">종목 추가</button>
+          <button class="btn btn--outline" onclick="refreshPrices()">현재가 새로고침</button>
+        </div>
+        <p style="font-size:12px; color:var(--color-fg-hint); margin-top:8px;">추가한 종목은 로컬에 저장되며, 페이지를 새로고침해도 유지됩니다.</p>
       </div>
 
       <p id="emptyMsg" class="empty" style="display:none;">
@@ -223,6 +260,27 @@ function render() {
     `;
     body.appendChild(row);
   });
+}
+
+function addTrade() {
+  const name = document.getElementById('formName').value.trim();
+  const ticker = document.getElementById('formTicker').value.trim().toUpperCase();
+  const qty = parseInt(document.getElementById('formQty').value);
+  const price = parseInt(document.getElementById('formPrice').value);
+  const date = document.getElementById('formDate').value;
+
+  if (!name || !ticker || !qty || !price || !date) {
+    alert('모든 항목을 입력해주세요.');
+    return;
+  }
+
+  trades.push({ name, ticker, qty, price, date });
+  saveData();
+  document.getElementById('formName').value = '';
+  document.getElementById('formTicker').value = '';
+  document.getElementById('formQty').value = '';
+  document.getElementById('formPrice').value = '';
+  document.getElementById('formDate').value = '';
 }
 
 async function initDashboard() {
