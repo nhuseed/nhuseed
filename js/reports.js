@@ -44,8 +44,8 @@ const SEED = (() => {
           <div>
             <p class="report-card__company">${esc(r.company)}</p>
             <p class="report-card__ticker">(${esc(r.ticker)})</p>
+            <span class="report-card__opinion" data-op="${esc(r.opinion)}">${esc(r.opinion)}</span>
           </div>
-          <span class="report-card__opinion" data-op="${esc(r.opinion)}">${esc(r.opinion)}</span>
         </div>
         <div class="report-card__body">
           <div class="report-card__meta">
