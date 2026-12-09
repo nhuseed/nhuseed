@@ -696,12 +696,12 @@ button {
 .report-card__cover {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: var(--color-bg-primary);      /* blue-500 */
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, #0E5BD9 100%);
   color: var(--toss-white);
   padding: var(--space-8);
   display: flex;
   flex-direction: column;
-  justify-content: center;      /* 세로 중앙 */
+  justify-content: center;
   overflow: hidden;
 }
 .report-card__pick {
