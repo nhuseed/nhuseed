@@ -41,8 +41,13 @@
       <a class="nav__link" href="dashboard.html">DASHBOARD</a>
       <a class="nav__link" href="#member">MEMBER</a>
     </nav>
-    <div class="nav__actions" id="authActions">
-      <button class="btn btn--primary btn--hero" id="loginBtn" onclick="toggleAuth()">로그인</button>
+    <div class="nav__actions">
+      <button class="nav-menu-btn" id="menuBtn">메뉴<span class="menu-arrow"></span></button>
+      <div class="nav-menu-dropdown" id="menuDropdown">
+        <a class="nav-menu-item" href="index.html">홈</a>
+        <a class="nav-menu-item" href="member.html">멤버</a>
+        <a class="nav-menu-item" href="#" onclick="logout()">로그아웃</a>
+      </div>
     </div>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
       <span class="sr-only">메뉴 열기</span>
@@ -219,6 +224,20 @@ supabaseClient.auth.getSession().then(({ data }) => {
   }
   updateUI();
 });
+
+// 우측 상단 메뉴 드롭다운
+const menuBtn = document.getElementById('menuBtn');
+const menuDropdown = document.getElementById('menuDropdown');
+if (menuBtn && menuDropdown) {
+  menuBtn.addEventListener('click', () => {
+    menuDropdown.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!menuBtn.contains(e.target) && !menuDropdown.contains(e.target)) {
+      menuDropdown.classList.remove('open');
+    }
+  });
+}
 
 </script>
 
