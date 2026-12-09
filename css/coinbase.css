@@ -187,8 +187,9 @@ button {
 }
 .eyebrow::before {
   content: '';
-  width: 24px; height: 1px;
+  width: 48px; height: 3px;
   background: var(--color-border-primary);
+  border-radius: 2px;
 }
 
 .section-title {
@@ -476,7 +477,7 @@ button {
   display: flex; align-items: center; gap: 12px;
   margin-bottom: 22px;
 }
-.hero__eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--color-border-primary); }
+.hero__eyebrow::before { content: ''; width: 48px; height: 3px; background: var(--color-border-primary); border-radius: 2px; }
 
 .hero__title {
   font-family: var(--font-sans);
@@ -696,13 +697,20 @@ button {
 .report-card__cover {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, var(--color-bg-primary) 0%, #0E5BD9 100%);
+  background: linear-gradient(-45deg, #4F8CFF, #0E5BD9, #3182F6, #0E5BD9);
+  background-size: 400% 400%;
+  animation: gradient-move 6s ease infinite;
   color: var(--toss-white);
   padding: var(--space-8);
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+}
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 .report-card__pick {
   position: absolute;
