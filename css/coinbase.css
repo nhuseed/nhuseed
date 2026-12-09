@@ -698,16 +698,16 @@ button {
   aspect-ratio: 4 / 3;
   background: var(--color-bg-primary);      /* blue-500 */
   color: var(--toss-white);
-  padding: var(--space-7) var(--space-6) var(--space-6);
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-start;      /* 세로 상단 */
   overflow: hidden;
 }
 .report-card__cover > div {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-start;      /* 왼쪽 정렬 */
   gap: 8px;
 }
 .report-card__pick {
@@ -715,36 +715,32 @@ button {
   letter-spacing: 0.15em;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 .report-card__company {
   font-family: var(--font-sans);
-  font-size: clamp(26px, 3.5vw, 34px);
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: clamp(34px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
   margin: 0;
   color: var(--toss-white);
 }
 .report-card__ticker {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.8);
   letter-spacing: 0.05em;
   margin: 0;
 }
 .report-card__opinion {
-  position: relative;
-  z-index: 1;
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-full);
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   letter-spacing: 0.05em;
-  padding: 4px 12px;
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--toss-white);
+  /* 배지 아님, 일반 텍스트 */
+  border-radius: 0;
+  padding: 0;
 }
 .report-card__opinion[data-op="BUY"]   { background: var(--toss-blue-500); }   /* BUY: 다크 블루 */
 .report-card__opinion[data-op="HOLD"]  { background: var(--color-bg-warning); }
