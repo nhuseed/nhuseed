@@ -13,7 +13,7 @@
   html, body { margin: 0; padding: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); }
   .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--header-h); display: flex; align-items: center; padding: 0 24px; }
   .site-header__inner { width: 100%; max-width: var(--maxw); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .logo__img { filter: brightness(0) invert(1); height: 36px; width: auto; }
+  .logo__img { height: 36px; width: auto; }
   .nav__link { color: var(--color-fg-primary); font-weight: 600; font-size: 15px; }
   .btn { border-radius: var(--radius-m); font-weight: 600; font-size: 14px; padding: 8px 16px; border: 1px solid transparent; cursor: pointer; }
   .btn--outline { background: transparent; border-color: var(--color-border-primary); color: var(--color-fg-primary); }
@@ -25,10 +25,10 @@
   .empty b { display: block; font-size: 18px; color: var(--color-fg); margin-bottom: 12px; }
   .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 24px; box-shadow: 0 1px 3px oklch(0.155 0.060 261 / 0.04); }
   table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
-  table.tbl th { text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-fg-hint); border-bottom: 1px solid var(--color-border); background: var(--color-bg-secondary); }
-  table.tbl td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); color: var(--color-fg); }
+  table.tbl th { text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0a0b0d; border-bottom: 1px solid #dee1e6; background: #f7f7f7; }
+  table.tbl td { padding: 14px 16px; border-bottom: 1px solid #dee1e6; color: #0a0b0d; }
   table.tbl tr:last-child td { border-bottom: none; }
-  table.tbl tr:hover { background: var(--color-bg-secondary); }
+  table.tbl tr:hover { background: #f2f4f6; }
   .ticker { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--color-fg); }
   .price-up { color: var(--color-fg-success); font-weight: 700; }
   .price-down { color: var(--color-fg-danger); font-weight: 700; }
@@ -42,6 +42,9 @@
   .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--color-fg-hint); margin-bottom: 6px; }
   .form-group input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-bg-secondary); color: var(--color-fg); font-size: 14px; font-family: inherit; box-sizing: border-box; }
   .form-group input:focus { outline: 0; border-color: var(--color-border-primary); box-shadow: 0 0 0 1.5px var(--color-border-primary); background: var(--color-surface); }
+
+  .btn-delete-row { background: #cf202f; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-delete-row:hover { background: #b91c1c; }
 </style>
 </head>
 <body>
@@ -240,7 +243,7 @@ function render() {
   }
   emptyMsg.style.display = 'none';
 
-  trades.forEach((t) => {
+  trades.forEach((t, idx) => {
     const price = currentPrices[t.ticker] || t.price;
     const pct = ((price - t.price) / t.price * 100).toFixed(2);
     const isUp = pct >= 0;
@@ -254,9 +257,16 @@ function render() {
       <td>${t.date}</td>
       <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">₩${price.toLocaleString()}</td>
       <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">${isUp ? '+' : ''}${pct}%</td>
+      <td style="text-align:center;"><button class="btn-delete-row" onclick="deleteTrade(${idx})">삭제</button></td>
     `;
     body.appendChild(row);
   });
+}
+
+function deleteTrade(index) {
+  if (!confirm('정말 삭제하시겠습니까?')) return;
+  trades.splice(index, 1);
+  saveData();
 }
 
 function addTrade() {
