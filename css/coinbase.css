@@ -752,9 +752,9 @@ button {
   border-radius: 0;
   padding: 0;
 }
-.report-card__opinion[data-op="BUY"]   { background: var(--toss-blue-500); }   /* BUY: 다크 블루 */
-.report-card__opinion[data-op="HOLD"]  { background: var(--color-bg-warning); }
-.report-card__opinion[data-op="SELL"]  { background: var(--color-bg-danger); }
+.report-card__opinion[data-op="BUY"]   { background: transparent; }   /* BUY: 일반 텍스트 */
+.report-card__opinion[data-op="HOLD"]  { background: transparent; }
+.report-card__opinion[data-op="SELL"]  { background: transparent; }
 
 .report-card__body {
   padding: var(--space-8);
