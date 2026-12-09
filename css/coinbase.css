@@ -701,44 +701,46 @@ button {
   padding: var(--space-8);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;      /* 세로 상단 */
+  justify-content: center;      /* 세로 중앙 */
   overflow: hidden;
+}
+.report-card__pick {
+  position: absolute;
+  top: 22px;
+  left: 32px;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  z-index: 2;
 }
 .report-card__cover > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;      /* 왼쪽 정렬 */
-  gap: 8px;
-}
-.report-card__pick {
-  font-size: 13px;
-  letter-spacing: 0.15em;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 2px;
+  gap: 10px;
 }
 .report-card__company {
   font-family: var(--font-sans);
-  font-size: clamp(34px, 5vw, 44px);
+  font-size: clamp(40px, 6vw, 52px);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
   margin: 0;
   color: var(--toss-white);
 }
 .report-card__ticker {
-  font-size: 20px;
+  font-size: 24px;
   color: rgba(255, 255, 255, 0.8);
   letter-spacing: 0.05em;
   margin: 0;
 }
 .report-card__opinion {
   font-family: var(--font-sans);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.05em;
   margin-top: 4px;
   color: var(--toss-white);
-  /* 배지 아님, 일반 텍스트 */
   border-radius: 0;
   padding: 0;
 }
