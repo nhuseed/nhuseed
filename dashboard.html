@@ -75,7 +75,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <div>
           <h1 class="page-title">보유 포트폴리오</h1>
-          <p class="page-desc">보유 중인 종목과 현재가를 확인하세요.</p>
+          <p class="page-desc">보유 종목, 매수가, 현재가, 수익률을 확인하세요.</p>
         </div>
       </div>
 
@@ -83,11 +83,13 @@
         <table class="tbl">
           <thead>
             <tr>
-              <th style="width:30%;">종목명</th>
-              <th style="width:18%;">티커</th>
-              <th style="width:22%;">매수가</th>
-              <th style="width:22%;">현재가</th>
-              <th style="width:28%;">수익률</th>
+              <th style="width:22%;">종목명</th>
+              <th style="width:14%;">티커</th>
+              <th style="width:10%;">수량</th>
+              <th style="width:16%;">체결가</th>
+              <th style="width:14%;">매수일자</th>
+              <th style="width:16%;">현재가</th>
+              <th style="width:18%;">수익률</th>
             </tr>
           </thead>
           <tbody id="portfolioBody">
@@ -213,7 +215,9 @@ function render() {
     row.innerHTML = `
       <td>${t.name}</td>
       <td class="ticker">${t.ticker}</td>
+      <td>${t.qty.toLocaleString()}주</td>
       <td>₩${t.price.toLocaleString()}</td>
+      <td>${t.date}</td>
       <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">₩${price.toLocaleString()}</td>
       <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">${isUp ? '+' : ''}${pct}%</td>
     `;
