@@ -717,7 +717,7 @@ button {
 }
 .report-card__ticker {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--toss-white);
   letter-spacing: 0.04em;
 }
 .report-card__opinion {
