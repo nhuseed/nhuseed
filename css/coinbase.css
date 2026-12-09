@@ -698,40 +698,52 @@ button {
   aspect-ratio: 4 / 3;
   background: var(--color-bg-primary);      /* blue-500 */
   color: var(--toss-white);
-  padding: var(--space-8);
-  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
 }
 .report-card__cover > div {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 .report-card__pick {
-  font-size: 16px;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  letter-spacing: 0.15em;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 4px;
 }
 .report-card__company {
   font-family: var(--font-sans);
-  font-size: clamp(30px, 4vw, 38px);
-  font-weight: 800; line-height: 1.25;
-  margin: 8px 0 6px;
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
   color: var(--toss-white);
 }
 .report-card__ticker {
-  font-size: 18px;
-  color: var(--toss-white);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
   letter-spacing: 0.05em;
+  margin: 0;
 }
 .report-card__opinion {
-  position: relative; z-index: 1;
+  position: relative;
+  z-index: 1;
   align-self: flex-start;
-  display: inline-flex; align-items: center;
+  display: inline-flex;
+  align-items: center;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
-  font-size: 24px; font-weight: 800; letter-spacing: 0.04em;
-  padding: 6px 18px;
-  margin: 8px 0 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  margin-top: 6px;
   color: var(--toss-white);
 }
 .report-card__opinion[data-op="BUY"]   { background: var(--toss-blue-500); }   /* BUY: 다크 블루 */
