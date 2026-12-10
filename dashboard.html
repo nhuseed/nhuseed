@@ -3,57 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEED — 포트폴리오</title>
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<title>SEED - 데이터 준비 중</title>
 <link rel="stylesheet" href="css/coinbase.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); }
-  .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--header-h); display: flex; align-items: center; padding: 0 24px; }
-  .site-header__inner { width: 100%; max-width: var(--maxw); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .logo__img { height: 36px; width: auto; }
-  .nav__link { color: var(--color-fg-primary); font-weight: 600; font-size: 15px; }
-  .btn { border-radius: var(--radius-m); font-weight: 600; font-size: 14px; padding: 8px 16px; border: 1px solid transparent; cursor: pointer; }
-  .btn--outline { background: transparent; border-color: var(--color-border-primary); color: var(--color-fg-primary); }
-  .btn--outline:hover { background: var(--color-bg-primary-weak); }
-  .main-wrap { max-width: var(--maxw); margin: 0 auto; padding: clamp(80px, 10svh, 120px) 24px 64px; }
-  .page-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--color-fg); }
-  .page-desc { font-size: 15px; color: var(--color-fg-secondary); margin: 0 0 32px; }
-  .empty { text-align: center; padding: 60px 20px; color: var(--color-fg-secondary); }
-  .empty b { display: block; font-size: 18px; color: var(--color-fg); margin-bottom: 12px; }
-  .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 24px; box-shadow: 0 1px 3px oklch(0.155 0.060 261 / 0.04); }
-  table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
-  table.tbl th { text-align: left; padding: 14px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0a0b0d; border-bottom: 1px solid #dee1e6; background: #f7f7f7; }
-  table.tbl td { padding: 14px 16px; border-bottom: 1px solid #dee1e6; color: #0a0b0d; }
-  table.tbl tr:last-child td { border-bottom: none; }
-  table.tbl tr:hover { background: #f2f4f6; }
-  .ticker { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--color-fg); }
-  .price-up { color: var(--color-fg-success); font-weight: 700; }
-  .price-down { color: var(--color-fg-danger); font-weight: 700; }
-  .price-neutral { color: var(--color-fg-secondary); }
-  .footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid var(--color-border); color: var(--color-fg-hint); font-size: 13px; text-align: center; }
-  .auth-blocked { text-align: center; padding: 80px 20px; color: var(--color-fg-secondary); }
-  .auth-blocked b { display: block; font-size: 20px; color: var(--color-fg); margin-bottom: 16px; }
-
-  .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 16px; }
-  .form-group { margin-bottom: 0; }
-  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--color-fg-hint); margin-bottom: 6px; }
-  .form-group input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-bg-secondary); color: var(--color-fg); font-size: 14px; font-family: inherit; box-sizing: border-box; }
-  .form-group input:focus { outline: 0; border-color: var(--color-border-primary); box-shadow: 0 0 0 1.5px var(--color-border-primary); background: var(--color-surface); }
-
-  .btn-delete-row { background: #cf202f; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .btn-delete-row:hover { background: #b91c1c; }
-</style>
 </head>
 <body>
-
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header site-header--solid" id="header">
   <div class="site-header__inner">
-    <a class="logo" href="member.html" aria-label="SEED 홈">
+    <a class="logo" href="index.html" aria-label="SEED 홈">
       <img class="logo__img" src="assets/logo.svg" alt="SEED" width="200" height="64">
     </a>
     <nav class="nav" id="nav" aria-label="주 메뉴">
@@ -67,77 +25,20 @@
         <a class="nav-menu-item" href="#" onclick="logout()">로그아웃</a>
       </div>
     </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">메뉴 열기</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
   </div>
 </header>
 
 <main id="main" style="padding-top: 56px;">
   <div class="main-wrap">
-    <div id="authBlocked" class="auth-blocked" style="display:none;">
-      <b>로그인이 필요합니다.</b>
-      <p>포트폴리오는 로그인 후 이용할 수 있습니다.</p>
-      <button class="btn btn--outline" onclick="location.href='member.html'">로그인하러 가기</button>
-    </div>
-
-    <div id="dashboardContent" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-        <div>
-          <h1 class="page-title">보유 포트폴리오</h1>
-          <p class="page-desc">보유 종목, 매수가, 현재가, 수익률을 확인하세요.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th style="width:22%;">종목명</th>
-              <th style="width:14%;">티커</th>
-              <th style="width:10%;">수량</th>
-              <th style="width:16%;">체결가</th>
-              <th style="width:14%;">매수일자</th>
-              <th style="width:16%;">현재가</th>
-              <th style="width:18%;">수익률</th>
-            </tr>
-          </thead>
-          <tbody id="portfolioBody">
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card" style="margin-top:24px;">
-        <h2 style="font-size:17px; font-weight:700; margin:0 0 16px; color:var(--color-fg);">종목 추가</h2>
-        <div class="input-grid">
-          <div class="form-group">
-            <label>종목명</label>
-            <input type="text" id="formName" placeholder="예: 삼성전자" />
-          </div>
-          <div class="form-group">
-            <label>티커</label>
-            <input type="text" id="formTicker" placeholder="예: 005930" />
-          </div>
-          <div class="form-group">
-            <label>수량</label>
-            <input type="number" id="formQty" placeholder="0" min="1" />
-          </div>
-          <div class="form-group">
-            <label>체결가</label>
-            <input type="number" id="formPrice" placeholder="0" min="0" />
-          </div>
-          <div class="form-group">
-            <label>매수일자</label>
-            <input type="date" id="formDate" />
-          </div>
-        </div>
-        <div style="margin-top:12px;">
-          <button class="btn btn--outline" onclick="addTrade()">종목 추가</button>
-          <button class="btn btn--outline" onclick="refreshPrices()">현재가 새로고침</button>
-        </div>
-        <p style="font-size:12px; color:var(--color-fg-hint); margin-top:8px;">추가한 종목은 로컬에 저장되며, 페이지를 새로고침해도 유지됩니다.</p>
-      </div>
-
-      <p id="emptyMsg" class="empty" style="display:none;">
-        <b>보유 중인 종목이 없습니다.</b>
-      </p>
+    <div style="text-align:center; padding: 80px 20px;">
+      <h1>준비 중입니다</h1>
+      <p>대시보드는 현재 준비 중입니다.</p>
     </div>
   </div>
 </main>
@@ -155,162 +56,5 @@
     </p>
   </div>
 </footer>
-
-<script>
-const SUPABASE_URL = 'https://wcywwdselupkvkchsyba.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_TdRafkWRGS4EXrlemqOEpA_qa8313MO';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-let token = localStorage.getItem('seed_token');
-let trades = [];
-let currentPrices = {};
-
-async function checkAuth() {
-  try {
-    const { data, error } = await supabaseClient.auth.getSession();
-    if (error || !data.session) {
-      document.getElementById('authBlocked').style.display = 'block';
-      document.getElementById('dashboardContent').style.display = 'none';
-      return;
-    }
-    token = data.session.access_token;
-    localStorage.setItem('seed_token', token);
-    localStorage.setItem('seed_user', JSON.stringify(data.session.user));
-    document.getElementById('authBlocked').style.display = 'none';
-    document.getElementById('dashboardContent').style.display = 'block';
-    initDashboard();
-  } catch (e) {
-    document.getElementById('authBlocked').style.display = 'block';
-    document.getElementById('dashboardContent').style.display = 'none';
-  }
-}
-
-async function logout() {
-  await supabaseClient.auth.signOut();
-  localStorage.removeItem('seed_token');
-  localStorage.removeItem('seed_user');
-  location.href = 'member.html';
-}
-
-function initData() {
-  const saved = localStorage.getItem('seedTrades');
-  if (saved) trades = JSON.parse(saved);
-}
-
-function saveData() {
-  localStorage.setItem('seedTrades', JSON.stringify(trades));
-  render();
-}
-
-async function refreshPrices() {
-  const tickers = [...new Set(trades.map(t => t.ticker))];
-  if (tickers.length === 0) return;
-  for (const ticker of tickers) {
-    try {
-      const price = await fetchYahooPrice(ticker);
-      if (price) currentPrices[ticker] = price;
-    } catch (e) {
-      console.warn(ticker, '가격 불러오기 실패', e);
-    }
-  }
-  window.__seedPrices = currentPrices;
-  saveData();
-}
-
-async function fetchYahooPrice(ticker) {
-  const symbol = ticker.includes('.') ? ticker : ticker + '.KS';
-  const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbol}`;
-  try {
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    const result = json.quoteResponse.result?.[0];
-    if (!result) throw new Error('결과 없음');
-    return result.regularMarketPrice || result.postMarketPrice || result.preMarketPrice;
-  } catch (e) {
-    return null;
-  }
-}
-
-function render() {
-  const body = document.getElementById('portfolioBody');
-  const emptyMsg = document.getElementById('emptyMsg');
-  body.innerHTML = '';
-
-  if (trades.length === 0) {
-    emptyMsg.style.display = 'block';
-    return;
-  }
-  emptyMsg.style.display = 'none';
-
-  trades.forEach((t, idx) => {
-    const price = currentPrices[t.ticker] || t.price;
-    const pct = ((price - t.price) / t.price * 100).toFixed(2);
-    const isUp = pct >= 0;
-
-    const row = document.createElement('tr');
-    row.innerHTML = `
-      <td>${t.name}</td>
-      <td class="ticker">${t.ticker}</td>
-      <td>${t.qty.toLocaleString()}주</td>
-      <td>₩${t.price.toLocaleString()}</td>
-      <td>${t.date}</td>
-      <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">₩${price.toLocaleString()}</td>
-      <td class="${isUp ? 'price-up' : (pct < 0 ? 'price-down' : 'price-neutral')}">${isUp ? '+' : ''}${pct}%</td>
-      <td style="text-align:center;"><button class="btn-delete-row" onclick="deleteTrade(${idx})">삭제</button></td>
-    `;
-    body.appendChild(row);
-  });
-}
-
-function deleteTrade(index) {
-  if (!confirm('정말 삭제하시겠습니까?')) return;
-  trades.splice(index, 1);
-  saveData();
-}
-
-function addTrade() {
-  const name = document.getElementById('formName').value.trim();
-  const ticker = document.getElementById('formTicker').value.trim().toUpperCase();
-  const qty = parseInt(document.getElementById('formQty').value);
-  const price = parseInt(document.getElementById('formPrice').value);
-  const date = document.getElementById('formDate').value;
-
-  if (!name || !ticker || !qty || !price || !date) {
-    alert('모든 항목을 입력해주세요.');
-    return;
-  }
-
-  trades.push({ name, ticker, qty, price, date });
-  saveData();
-  document.getElementById('formName').value = '';
-  document.getElementById('formTicker').value = '';
-  document.getElementById('formQty').value = '';
-  document.getElementById('formPrice').value = '';
-  document.getElementById('formDate').value = '';
-}
-
-async function initDashboard() {
-  initData();
-  await refreshPrices();
-  render();
-}
-
-// 우측 상단 메뉴 드롭다운
-const menuBtn = document.getElementById('menuBtn');
-const menuDropdown = document.getElementById('menuDropdown');
-if (menuBtn && menuDropdown) {
-  menuBtn.addEventListener('click', () => {
-    menuDropdown.classList.toggle('open');
-  });
-  document.addEventListener('click', (e) => {
-    if (!menuBtn.contains(e.target) && !menuDropdown.contains(e.target)) {
-      menuDropdown.classList.remove('open');
-    }
-  });
-}
-
-checkAuth();
-</script>
 </body>
 </html>

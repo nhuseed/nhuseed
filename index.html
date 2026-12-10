@@ -267,21 +267,6 @@
     </div>
   </div>
 </section>
-
-  }
-  if (elProfit) elProfit.textContent = '₩' + Math.round(totalProfit).toLocaleString();
-  if (elProfitPct) elProfitPct.textContent = (totalReturn >= 0 ? '+' : '') + totalReturn.toFixed(2) + '%';
-  if (elCount) elCount.textContent = trades.length + '종목';
-  if (elTop && trades.length > 0) {
-    const top = trades.reduce((a, b) => {
-      const pa = (window.__seedPrices && window.__seedPrices[a.ticker]) || a.price;
-      const pb = (window.__seedPrices && window.__seedPrices[b.ticker]) || b.price;
-      return (pa * a.qty) > (pb * b.qty) ? a : b;
-    });
-    elTop.textContent = top.name + ' ' + top.ticker;
-  }
-})();
-</script>
 </main>
 
 <!-- ================= FOOTER ================= -->
