@@ -5,7 +5,7 @@
       "id": "2026-12-04-000080",
       "company": "하이트진로",
       "ticker": "000080",
-      "title": "하이트진로 리서치 보고서",
+      "title": "오늘은 소주 한잔, 내일은 실적 한잔",
       "sector": "음료",
       "opinion": "BUY",
       "date": "2026-12-04",
@@ -16,6 +16,22 @@
       "upside": "+35.0%",
       "authors": ["임동환"],
       "file": "reports/2026-12-04-000080.pdf"
+    },
+    {
+      "id": "2026-12-10-257720",
+      "company": "실리콘투",
+      "ticker": "257720",
+      "title": "실리콘투 기업가치 및 투자 적정성",
+      "sector": "화장품",
+      "opinion": "BUY",
+      "date": "2026-12-10",
+      "cohort": "1기",
+      "summary": "실리콘투 기업가치 및 투자 적정성",
+      "targetPrice": "47,000",
+      "currentPrice": "29,000",
+      "upside": "+43.0%",
+      "authors": ["이한슬"],
+      "file": "reports/2026-12-10-257720.pdf"
     }
   ]
 }
