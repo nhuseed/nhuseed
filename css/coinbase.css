@@ -1091,9 +1091,9 @@ button {
   color: var(--color-fg-hint);
 }
 
-/* ===== 히어로 버튼 강조 스타일 (클릭 유도) ===== */
+/* ===== 히어로 버튼 강조 스타일 (반투명, 클릭 유도) ===== */
 .hero__actions .btn--hero {
-  background: var(--color-bg-primary);
+  background: rgba(49, 130, 246, 0.5);
   color: var(--toss-white);
   font-weight: 700;
   border-radius: var(--radius-full);
@@ -1105,7 +1105,7 @@ button {
   transition: all 0.2s ease;
 }
 .hero__actions .btn--hero:hover {
-  background: var(--toss-blue-600);
+  background: rgba(49, 130, 246, 0.8);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(49, 130, 246, 0.3);
 }
