@@ -2,20 +2,20 @@
   "_comment": "새 보고서를 올리려면: (1) PDF를 reports/ 폴더에 넣고 (2) 아래 배열 맨 앞에 항목을 추가하세요. 자세한 방법은 README.md 참고.",
   "reports": [
     {
-      "id": "2026-12-04-000080",
+      "id": "2026-12-10-000080",
       "company": "하이트진로",
       "ticker": "000080",
       "title": "오늘은 소주 한잔, 내일은 실적 한잔",
       "sector": "음료",
       "opinion": "BUY",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "cohort": "1기",
       "summary": "오늘은 소주 한잔, 내일은 실적 한잔",
       "targetPrice": "22,000",
       "currentPrice": "16,300",
       "upside": "+35.0%",
       "authors": ["임동환"],
-      "file": "reports/2026-12-04-000080.pdf"
+      "file": "reports/2026-12-10-000080.pdf"
     },
     {
       "id": "2026-12-10-257720",
@@ -32,6 +32,22 @@
       "upside": "+43.0%",
       "authors": ["이한슬"],
       "file": "reports/2026-12-10-257720.pdf"
+    },
+    {
+      "id": "2026-12-10-031210",
+      "company": "서울보증보험",
+      "ticker": "031210",
+      "title": "배당 방어력은 견조, 이익 회복의 열쇠는 전세 정산보험료",
+      "sector": "보험",
+      "opinion": "BUY",
+      "date": "2026-12-10",
+      "cohort": "1기",
+      "summary": "배당 방어력은 견조, 이익 회복의 열쇠는 전세 정산보험료",
+      "targetPrice": "46,500",
+      "currentPrice": "38,350",
+      "upside": "+16.8%",
+      "authors": ["이승헌"],
+      "file": "reports/2026-12-10-031210.pdf"
     }
   ]
 }
