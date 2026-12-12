@@ -1162,8 +1162,8 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  margin-top: var(--space-8);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 /* 연결선 (각 단계 사이) */
