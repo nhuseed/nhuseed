@@ -1258,7 +1258,11 @@ button {
   }
   .philosophy-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-3);
+  }
+  .philosophy__title,
+  .philosophy__desc {
+    text-align: left;
   }
 }
