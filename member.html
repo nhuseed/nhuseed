@@ -3,25 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEED</title>
+<title>SEED — MEMBER</title>
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/coinbase.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  .auth-container { max-width: 420px; margin: 80px auto; padding: 0 20px; text-align: center; }
-  .auth-card { background: #fff; border: 1px solid #dee1e6; border-radius: 24px; padding: 48px 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-  .auth-card h1 { font-size: 32px; font-weight: 400; letter-spacing: -1px; margin: 0 0 12px; color: #0a0b0d; }
-  .auth-card p { color: #5b616e; margin: 0 0 24px; font-size: 15px; line-height: 1.5; }
-  .auth-form { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-  .auth-form label { font-size: 13px; font-weight: 600; color: #7c828a; margin-bottom: 4px; display: block; }
-  .auth-form input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #e5e8eb; border-radius: 12px; background: #f2f4f6; font-size: 15px; font-family: inherit; }
-  .auth-form input:focus { outline: 0; border-color: #3182F6; box-shadow: 0 0 0 1.5px #3182F6; background: #fff; }
-  .auth-actions { margin-top: 8px; }
-  .member-dashboard { display: none; }
-  .welcome-msg { font-size: 17px; color: #0a0b0d; margin-bottom: 24px; font-weight: 600; }
-  .demo-info { margin-top: 24px; padding: 16px; background: #f7f7f7; border-radius: 12px; font-size: 12.5px; color: #7c828a; text-align: left; line-height: 1.6; }
-  .demo-info b { color: #0a0b0d; }
+  .member-page { max-width: 720px; margin: 60px auto; padding: 0 20px; }
+  .member-card { background: #fff; border: 1px solid var(--color-border); border-radius: 24px; padding: 48px 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+  .member-card h1 { font-size: 32px; font-weight: 400; letter-spacing: -1px; margin: 0 0 12px; color: #0a0b0d; }
+  .member-card p { color: #5b616e; margin: 0 0 24px; font-size: 15px; line-height: 1.5; }
+  .member-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .member-actions .btn { min-height: 48px; padding: 0 24px; font-size: 15px; font-weight: 600; }
   .help-text { margin-top: 20px; font-size: 12.5px; color: #a8acb3; text-align: center; }
 </style>
 </head>
@@ -37,8 +29,8 @@
     <nav class="nav" id="nav" aria-label="주 메뉴">
       <a class="nav__link" href="index.html#about">ABOUT</a>
       <a class="nav__link" href="index.html#activity">ACTIVITY</a>
+      <a class="nav__link" href="index.html#philosophy">OUR PHILOSOPHY</a>
       <a class="nav__link" href="reports.html">RESEARCH</a>
-      <a class="nav__link" href="dashboard.html">DASHBOARD</a>
       <a class="nav__link" href="#member">MEMBER</a>
     </nav>
     <div class="nav__actions">
@@ -46,7 +38,6 @@
       <div class="nav-menu-dropdown" id="menuDropdown">
         <a class="nav-menu-item" href="index.html">홈</a>
         <a class="nav-menu-item" href="member.html">멤버</a>
-        <a class="nav-menu-item" href="#" onclick="logout()">로그아웃</a>
       </div>
     </div>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
@@ -62,48 +53,14 @@
 
   <section class="section" id="member">
     <div class="container">
-      <div class="auth-container" id="authView">
-        <div class="auth-card">
-          <h1>로그인</h1>
-          <p>SEED 멤버 전용 영역에 오신 것을 환영합니다.</p>
-          <form class="auth-form" id="loginFormEl">
-            <label>이메일 주소</label>
-            <input type="email" id="loginEmail" placeholder="name@seeduniv.ac.kr" required />
-            <label>비밀번호</label>
-            <input type="password" id="loginPassword" placeholder="••••••••" required />
-            <button class="btn btn--primary btn--hero" type="submit">로그인</button>
-          </form>
-          <p class="help-text">계정 문의는 운영진에게 부탁드립니다.</p>
-        </div>
-      </div>
-
-      <div class="member-dashboard" id="dashboardView">
-        <div class="welcome-msg" id="welcomeMsg">안녕하세요, <span id="userName"></span>님</div>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
-          <div class="report-card">
-            <div class="report-card__cover" style="background:#eef0f3; color:#0a0b0d; display:flex; align-items:center; justify-content:center; font-size:48px;">📅</div>
-            <div class="report-card__body">
-              <div class="report-card__meta"><span class="tag">캘린더</span></div>
-              <h3 class="report-card__title">일정 관리</h3>
-              <p class="report-card__desc" style="color:#5b616e; font-size:14px; margin:8px 0 0;">동아리 일정과 세미나 일정을 확인하세요.</p>
-              <a class="btn btn--primary" href="calendar.html" style="margin-top:12px; width:auto; padding:10px 20px; min-height:auto;">캘린더 보기</a>
-            </div>
+      <div class="member-page">
+        <div class="member-card">
+          <h1>SEED MEMBER</h3>
+          <p>SEED 투자 동아리 멤버 전용 공간입니다.</p>
+          <div class="member-actions">
+            <a class="btn btn--primary btn--hero" href="index.html">홈으로 가기</a>
           </div>
-          <div class="report-card">
-            <div class="report-card__cover" style="background:#eef0f3; color:#0a0b0d; display:flex; align-items:center; justify-content:center; font-size:48px;">📁</div>
-            <div class="report-card__body">
-              <div class="report-card__meta"><span class="tag">자료실</span></div>
-              <h3 class="report-card__title">세션 자료</h3>
-              <p class="report-card__desc" style="color:#5b616e; font-size:14px; margin:8px 0 0;">세미나 발표 자료와 참고 문서를 업로드/다운로드하세요.</p>
-              <a class="btn btn--primary" href="upload.html" style="margin-top:12px; width:auto; padding:10px 20px; min-height:auto;">자료실 가기</a>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top: 32px; display:flex; justify-content:space-between; align-items:center;">
-          <button class="btn btn--ghost" onclick="logout()">로그아웃</button>
-          <span style="font-size:12.5px; color:#7c828a;">SEED 투자동아리 · 농협대학교</span>
+          <p class="help-text">SEED 투자동아리 · 농협대학교</p>
         </div>
       </div>
     </div>
@@ -124,8 +81,8 @@
           <ul class="footer__list">
             <li><a href="index.html#about">ABOUT</a></li>
             <li><a href="index.html#activity">ACTIVITY</a></li>
+            <li><a href="index.html#philosophy">OUR PHILOSOPHY</a></li>
             <li><a href="reports.html">RESEARCH</a></li>
-            <li><a href="dashboard.html">DASHBOARD</a></li>
             <li><a href="#member">MEMBER</a></li>
           </ul>
         </div>
@@ -134,7 +91,6 @@
           <ul class="footer__list">
             <li><a href="https://cafe.naver.com/nhuseed" target="_blank" rel="noopener">네이버 카페</a></li>
             <li><a href="https://www.instagram.com/nhu_seed" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://t.me/nhuseed" target="_blank" rel="noopener">Telegram</a></li>
           </ul>
         </div>
       </div>
@@ -145,99 +101,12 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
 <script>
-const SUPABASE_URL = 'https://wcywwdselupkvkchsyba.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_TdRafkWRGS4EXrlemqOEpA_qa8313MO';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-let isLoggedIn = false;
-
-function toggleAuth() {
-  if (isLoggedIn) {
-    logout();
-  } else {
-    const view = document.getElementById('authView');
-    const dash = document.getElementById('dashboardView');
-    const btn = document.getElementById('loginBtn');
-    if (view.style.display === 'none') {
-      view.style.display = 'block';
-      dash.style.display = 'none';
-      btn.textContent = '로그인';
-      btn.className = 'btn btn--primary btn--hero';
-    } else {
-      view.style.display = 'none';
-      btn.textContent = '닫기';
-      btn.className = 'btn btn--outline';
-    }
-  }
-}
-
-async function handleLogin(e) {
-  e.preventDefault();
-  const email = document.getElementById('loginEmail').value;
-  const password = document.getElementById('loginPassword').value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) {
-    alert('아이디 또는 비밀번호를 다시 확인해주세요.');
-    return;
-  }
-  localStorage.setItem('seed_user', JSON.stringify(data.user));
-  isLoggedIn = true;
-  updateUI();
-}
-
-async function logout() {
-  await supabaseClient.auth.signOut();
-  localStorage.removeItem('seed_user');
-  isLoggedIn = false;
-  updateUI();
-}
-
-function updateUI() {
-  const btn = document.getElementById('loginBtn');
-  const view = document.getElementById('authView');
-  const dash = document.getElementById('dashboardView');
-  const userJson = localStorage.getItem('seed_user');
-  
-  if (isLoggedIn && userJson) {
-    const u = JSON.parse(userJson);
-    document.getElementById('userName').textContent = u.user_metadata?.name || u.email;
-    btn.textContent = '로그아웃';
-    btn.className = 'btn btn--outline';
-    view.style.display = 'none';
-    dash.style.display = 'block';
-  } else {
-    btn.textContent = '로그인';
-    btn.className = 'btn btn--primary btn--hero';
-    view.style.display = 'block';
-    dash.style.display = 'none';
-  }
-}
-
-document.getElementById('loginFormEl').addEventListener('submit', handleLogin);
-
-// 페이지 로드 시 기존 세션 확인 (한 번만 실행)
-supabaseClient.auth.getSession().then(({ data }) => {
-  if (data.session) {
-    isLoggedIn = true;
-    localStorage.setItem('seed_user', JSON.stringify(data.session.user));
-  }
-  updateUI();
-});
-
-// 우측 상단 메뉴 드롭다운
-const menuBtn = document.getElementById('menuBtn');
-const menuDropdown = document.getElementById('menuDropdown');
-if (menuBtn && menuDropdown) {
-  menuBtn.addEventListener('click', () => {
-    menuDropdown.classList.toggle('open');
-  });
-  document.addEventListener('click', (e) => {
-    if (!menuBtn.contains(e.target) && !menuDropdown.contains(e.target)) {
-      menuDropdown.classList.remove('open');
-    }
-  });
-}
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
