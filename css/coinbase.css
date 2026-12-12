@@ -1247,7 +1247,7 @@ button {
 
 @media (max-width: 640px) {
   .philosophy-grid::before {
-    left: 14px;
+    left: 24px;
     top: 48px;
     bottom: 48px;
   }
@@ -1257,12 +1257,12 @@ button {
     font-size: 12px;
   }
   .philosophy-card {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-4);
+    padding-left: 20px;
   }
-  .philosophy__title,
-  .philosophy__desc {
-    text-align: left;
+  .philosophy-card__content {
+    width: 100%;
   }
 }
