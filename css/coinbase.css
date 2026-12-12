@@ -770,6 +770,14 @@ button {
   color: rgba(255, 255, 255, 0.5);
   z-index: 2;
 }
+.report-card__logo {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  width: 24px;
+  height: 24px;
+  z-index: 2;
+}
 .report-card__cover > div {
   display: flex;
   flex-direction: column;
