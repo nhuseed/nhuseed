@@ -60,7 +60,7 @@ const SEED = (() => {
               <p class="figure__value">${esc(r.targetPrice)}</p>
             </div>
             <div>
-              <p class="figure__label">기준가격</p>
+              <p class="figure__label">기준주가</p>
               <p class="figure__value">${esc(r.currentPrice)}</p>
             </div>
             <div>
