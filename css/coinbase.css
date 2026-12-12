@@ -773,12 +773,8 @@ button {
 .report-card__cover > div {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;      /* 왼쪽 정렬 */
+  align-items: flex-start;
   gap: 8px;
-}
-.report-card__company,
-.report-card__ticker {
-  align-self: flex-end;        /* 종목명과 티커는 오른쪽 정렬 */
 }
 .report-card__company {
   font-family: var(--font-sans);
