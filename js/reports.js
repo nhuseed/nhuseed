@@ -40,8 +40,7 @@ const SEED = (() => {
               data-report-id="${esc(r.id)}"
               aria-label="${esc(r.company)} 보고서 열기: ${esc(r.title)}">
         <div class="report-card__cover">
-          <img class="report-card__logo" src="assets/logo-mark.svg" alt="SEED">
-          <span class="report-card__pick">SEED</span>
+          <img class="report-card__pick" src="assets/logo.svg" alt="SEED" width="24" height="24">
           <div>
             <p class="report-card__company">${esc(r.company)}</p>
             <p class="report-card__ticker">(${esc(r.ticker)})</p>
