@@ -226,13 +226,4 @@
       });
     SEED.bindCardClicks(latest, () => list);
   }
-
-  /* --------------------- DASHBOARD 로그인 필요 --------------------- */
-  window.confirmDashboardLogin = function () {
-    const ok = confirm('대시보드(캘린더)는 멤버 전용 페이지입니다.\n멤버 로그인 페이지로 이동하시겠습니까?');
-    if (ok) {
-      location.href = 'member.html';
-    }
-    return false;
-  };
 })();
